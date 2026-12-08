@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xing File Organizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-product="xing">
+    <div class="container">
+        <header class="app-header xing-theme">
+            <div class="header-row">
+                <a class="back-link" href="/">← Home</a>
+                <span class="product-badge xing">Xing</span>
+            </div>
+            <h1 id="pageTitle">Xing File Organizer</h1>
+            <p id="pageDescription">Upload and download Xing .toml files to/from SBNAS</p>
+        </header>
+
+        <div class="main-content">
+            <section class="upload-section">
+                <h2 id="uploadHeading">📤 Upload Files</h2>
+                <div class="upload-form">
+                    <input type="file" id="fileInput" accept=".toml" multiple>
+                    <button onclick="uploadFiles()" class="btn btn-primary" id="uploadButton">Upload Xing Files</button>
+                </div>
+                <div class="helper-copy">Only .toml files are accepted. Files are stored in the configured Xing folder without auto folder creation.</div>
+                <div id="uploadStatus" class="status-message"></div>
+            </section>
+
+            <section class="files-section">
+                <h2 id="filesHeading">⬇️ Xing Files Downloader</h2>
+                <div id="downloadStatus" class="status-message"></div>
+
+                <div class="bulk-actions">
+                    <label class="select-all-label">
+                        <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll()">
+                        <span>Select All</span>
+                    </label>
+                    <button onclick="downloadSelected()" class="btn btn-download" id="downloadSelectedBtn" disabled>
+                        ⬇ Download Selected (<span id="selectedCount">0</span>)
+                    </button>
+                </div>
+
+                <div id="filesList" class="files-list">
+                    <p class="loading">Click refresh to load files...</p>
+                </div>
+
+                <div class="refresh-row">
+                    <button onclick="refreshFileList()" class="btn btn-secondary">🔄 Refresh</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        window.__PAGE_CONFIG__ = {
+            product: 'xing',
+            title: 'Xing File Organizer',
+            description: 'Upload and download Xing .toml files to/from SBNAS',
+            uploadHeading: '📤 Upload Files',
+            uploadButtonLabel: 'Upload Xing Files',
+            filesHeading: '⬇️ Xing Files Downloader',
+            accept: '.toml'
+        };
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>

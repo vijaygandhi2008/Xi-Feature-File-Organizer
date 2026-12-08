@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xi-IMB Feature File Organizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-product="xi">
+    <div class="container">
+        <header class="app-header xi-theme">
+            <div class="header-row">
+                <a class="back-link" href="/">← Home</a>
+                <span class="product-badge">Xi</span>
+            </div>
+            <h1 id="pageTitle">Xi-IMB Feature File Organizer</h1>
+            <p id="pageDescription">Upload and download Xi feature files to/from SBNAS</p>
+        </header>
+
+        <div class="main-content">
+            <section class="upload-section">
+                <h2 id="uploadHeading">📤 Upload Files</h2>
+                <div class="upload-form">
+                    <input type="file" id="fileInput" accept="*/*" multiple>
+                    <button onclick="uploadFiles()" class="btn btn-primary" id="uploadButton">Upload to SBNAS</button>
+                </div>
+                <div id="uploadStatus" class="status-message"></div>
+            </section>
+
+            <section class="files-section">
+                <h2 id="filesHeading">⬇️ Xi Feature Files Downloader</h2>
+
+                <div class="folder-controls" id="folderControls">
+                    <div class="folder-dropdown">
+                        <label for="folderSelect">Select Folder:</label>
+                        <select id="folderSelect" onchange="onFolderChange()">
+                            <option value="">Select folder from dropdown</option>
+                        </select>
+                    </div>
+
+                    <div class="folder-search">
+                        <label for="folderSearch">Search Folder:</label>
+                        <div class="search-with-refresh">
+                            <input type="text" id="folderSearch" placeholder="Type folder name..." oninput="filterFolders()">
+                            <button onclick="refreshFileList()" class="btn btn-secondary btn-refresh">🔄 Refresh</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="currentFolderDisplay" class="current-folder">
+                    <strong>Current Folder:</strong> <span id="currentFolderName">/</span>
+                </div>
+
+                <div class="bulk-actions">
+                    <label class="select-all-label">
+                        <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll()">
+                        <span>Select All</span>
+                    </label>
+                    <button onclick="downloadSelected()" class="btn btn-download" id="downloadSelectedBtn" disabled>
+                        ⬇ Download Selected (<span id="selectedCount">0</span>)
+                    </button>
+                </div>
+                <div id="downloadStatus" class="status-message"></div>
+
+                <div id="filesList" class="files-list">
+                    <p class="loading">Click refresh to load files...</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        window.__PAGE_CONFIG__ = {
+            product: 'xi',
+            title: 'Xi-IMB Feature File Organizer',
+            description: 'Upload and download Xi feature files to/from SBNAS',
+            uploadHeading: '📤 Upload Files',
+            uploadButtonLabel: 'Upload to SBNAS',
+            filesHeading: '⬇️ Xi Feature Files Downloader',
+            accept: '*/*'
+        };
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
